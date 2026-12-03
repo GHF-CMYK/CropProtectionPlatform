@@ -69,17 +69,6 @@ npm run dev
 
 `npm run dev` 会把 `/api/*` 自动代理到 `http://127.0.0.1:7800`，修改源码后浏览器热更新。
 
-<!-- 暂不使用静态产物预览（属于部署/预览流程，当前先注释掉）：
-
-或者使用构建产物 + 静态代理：
-
-```powershell
-python serve_frontend.py --host 127.0.0.1 --port 5500
-```
-
-`serve_frontend.py` 会自动把 `/api/*` 请求代理到 `http://127.0.0.1:7800`。
--->
-
 
 ## 本地开发
 
@@ -138,21 +127,6 @@ npm run e2e:annotation
 npm run e2e:admin
 npm run e2e:recognition
 ```
-
-<!-- 暂不做部署预览，以下静态产物方式先注释掉：
-
-构建产物预览：
-
-```powershell
-cd frontend
-npm run build
-cd ..
-python serve_frontend.py --host 127.0.0.1 --port 5500
-```
-
-`serve_frontend.py` 会把 `/api/*` 请求代理到 `http://127.0.0.1:7800`，并服务 `frontend/dist`。
-后端地址不同可加 `--api-target http://127.0.0.1:7801`。
--->
 
 访问地址：
 
@@ -320,5 +294,4 @@ backend\.venv\Scripts\python.exe -m backend.app.cli migrate-legacy
 - 前端已重构为 `Vue 3 + TypeScript + Element Plus`，页面拆分到组件与 composables，统一 Axios 与 Pinia。
 - 数据库使用 MySQL 8.0+ + SQLAlchemy 2.0（PyMySQL），Alembic 管理迁移；
   SQLite 仅用于旧数据导入和测试。
-- 旧版本代码与数据库备份分别在 `legacy/`、`backups/`，可回滚。
 - 模型文件、数据集、知识库数据库和训练结果属于运行数据，不纳入版本管理。

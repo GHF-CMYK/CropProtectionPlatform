@@ -3,6 +3,9 @@
 技术栈：Vue 3 + TS + Element Plus / FastAPI + SQLAlchemy 2.0 + Alembic
 计划文件：`C:\Users\FYF\.claude\plans\temporal-inventing-meerkat.md`
 
+> 2026-12-03 清理：`legacy/`、`backups/`、旧 SQLite 库与 `frontend/dist` 已从项目移除，
+> 归档在项目外 `C:\Users\FYF\Downloads\plant-deleted-backup-20261203.tar.gz`。
+
 ## 已完成并验证
 
 ### Phase 0 — 备份

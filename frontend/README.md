@@ -43,15 +43,3 @@ src/
 scripts/         # Playwright E2E
 ```
 
-<!-- 暂不做部署预览，以下静态产物方式先注释掉：
-
-## 生产预览
-
-```powershell
-npm run build
-cd ..
-python serve_frontend.py --host 127.0.0.1 --port 5500
-```
-
-`serve_frontend.py` 服务 `frontend/dist` 并把 `/api/*` 代理到 `http://127.0.0.1:7800`。
--->
