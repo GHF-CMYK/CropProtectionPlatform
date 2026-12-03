@@ -1,0 +1,22 @@
+3D Gaussian Splatting model — "Houseplant"
+
+File:        plant.splat
+Format:      .splat (antimatter15 format; 32 bytes per Gaussian:
+             3x float32 position, 3x float32 log-scale,
+             4x uint8 RGBA, 4x uint8 quaternion)
+Gaussians:   113,648
+Size:        3,636,736 bytes
+SHA-256:     ce9d490b18f16d6730d832227bf541431b8b1a5d167c5a3fe89af4f324c0d8fd
+
+Source:      Gaussian Splat Object Dataset, object "plant" (Houseplant)
+             by Marcel Padilla
+             https://marcelpadilla.com/Gaussian_Splat_Object_Dataset/
+             https://github.com/marcelpadilla/splats
+Downloaded:  2026-11-29
+
+License:     CC BY 4.0 — https://creativecommons.org/licenses/by/4.0/
+             Attribution required. No endorsement by the author implied.
+
+Suggested attribution:
+  "Houseplant" 3D Gaussian Splat by Marcel Padilla, from the Gaussian
+  Splat Object Dataset, licensed under CC BY 4.0.

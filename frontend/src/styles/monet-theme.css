@@ -1,0 +1,117 @@
+/* Liquid glass design tokens — see design.md */
+:root {
+  /* Core palette */
+  --color-paper: #f3f2ed;
+  --color-ink: #202929;
+  --color-glass-scene: #25414a;
+  --color-glass-mist: #e4efeb;
+  --color-glass-glint: #ffffff;
+  --color-focus: #557b79;
+
+  /* Backwards-compatible aliases used across the app */
+  --brand-green-rgb: 32, 41, 41;
+  --brand-green: #202929;
+  --cream-white: rgba(252, 252, 250, 0.72);
+  --cream-yellow: rgba(228, 239, 235, 0.8);
+  --page-bg: #f3f2ed;
+  --page-bg-soft: #f7f6f2;
+  --panel: #fcfcfa;
+  --panel-strong: rgba(239, 245, 242, 0.86);
+  --sidebar: transparent;
+  --sidebar-text: #202929;
+  --sidebar-text-muted: rgba(32, 41, 41, 0.6);
+  --card-highlight: rgba(255, 255, 255, 0.72);
+  --border: rgba(32, 41, 41, 0.12);
+  --border-strong: rgba(32, 41, 41, 0.22);
+  --text: #202929;
+  --text-muted: rgba(32, 41, 41, 0.78);
+  --text-soft: rgba(32, 41, 41, 0.58);
+  --accent: #557b79;
+  --accent-strong: #3f6361;
+  --accent-soft: rgba(85, 123, 121, 0.12);
+  --warn: #8a7a5c;
+  --success: #557b79;
+  --shadow: 0 8px 24px rgba(19, 37, 41, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.72);
+  --shadow-soft: 0 4px 16px rgba(19, 37, 41, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.72);
+  --radius-xl: 28px;
+  --radius-lg: 24px;
+  --radius-md: 18px;
+  --radius-sm: 12px;
+
+  /* Typography */
+  --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', 'Microsoft YaHei', sans-serif;
+  --font-serif: var(--font-sans);
+  --ease-liquid: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  min-height: 100%;
+}
+
+html,
+body {
+  margin: 0;
+  overflow-x: hidden;
+  font-family: var(--font-sans);
+  color: var(--text);
+  background: var(--page-bg);
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 12% 8%, rgba(85, 123, 121, 0.09), transparent 42%),
+    radial-gradient(circle at 88% 92%, rgba(37, 65, 74, 0.07), transparent 44%);
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+}
+
+::selection {
+  background: rgba(85, 123, 121, 0.22);
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: rgba(32, 41, 41, 0.2);
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

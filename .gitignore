@@ -1,0 +1,47 @@
+# Secrets (real values stay local)
+.env
+.env.*
+backend/.env
+deploy/backend.env
+!.env.example
+
+# Python
+.venv/
+backend/.venv/
+backend/.venv-train/
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+
+# Node
+frontend/node_modules/
+frontend/dist/
+npm-debug.log*
+yarn-error.log*
+
+# IDE / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Runtime databases and data
+backend/*.db
+backend/*.db-*
+backend/*.db.bak-*
+backend/data/
+backend/annotation_datasets/
+backend/training_runs/
+logs/
+
+# Local snapshots / rollback copies
+backups/
+legacy/
+
+# E2E screenshots and local archives
+frontend/e2e-*.png
+*.tar.gz

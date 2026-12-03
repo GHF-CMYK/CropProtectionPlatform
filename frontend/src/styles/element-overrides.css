@@ -1,0 +1,139 @@
+/* Map Element Plus tokens onto the liquid glass palette from design.md. */
+:root {
+  --el-color-primary: #202929;
+  --el-color-primary-light-3: #4b5555;
+  --el-color-primary-light-5: #798181;
+  --el-color-primary-light-7: #b2b7b7;
+  --el-color-primary-light-8: #ced2d2;
+  --el-color-primary-light-9: #e8eaea;
+  --el-color-primary-dark-2: #101616;
+  --el-color-success: #557b79;
+  --el-color-warning: #8a7a5c;
+  --el-color-danger: #a45c4a;
+  --el-color-info: #6b7373;
+
+  --el-bg-color: #fcfcfa;
+  --el-bg-color-page: #f3f2ed;
+  --el-bg-color-overlay: #fcfcfa;
+  --el-fill-color-blank: #ffffff;
+  --el-fill-color-light: rgba(32, 41, 41, 0.04);
+  --el-fill-color-lighter: rgba(32, 41, 41, 0.02);
+  --el-fill-color-extra-light: rgba(32, 41, 41, 0.015);
+
+  --el-border-color: rgba(32, 41, 41, 0.14);
+  --el-border-color-light: rgba(32, 41, 41, 0.1);
+  --el-border-color-lighter: rgba(32, 41, 41, 0.07);
+  --el-border-color-extra-light: rgba(32, 41, 41, 0.05);
+
+  --el-text-color-primary: #202929;
+  --el-text-color-regular: rgba(32, 41, 41, 0.78);
+  --el-text-color-secondary: rgba(32, 41, 41, 0.58);
+  --el-text-color-placeholder: rgba(32, 41, 41, 0.4);
+
+  --el-border-radius-base: 12px;
+  --el-border-radius-small: 8px;
+  --el-border-radius-round: 999px;
+  --el-font-family: var(--font-sans);
+  --el-box-shadow: var(--shadow);
+  --el-box-shadow-light: var(--shadow-soft);
+}
+
+.el-card,
+.el-dialog,
+.el-message-box,
+.el-drawer,
+.el-popper {
+  background: var(--panel);
+  border-color: var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-soft);
+}
+
+.el-card {
+  box-shadow: var(--shadow-soft);
+}
+
+.el-button {
+  border-radius: 999px;
+  font-weight: 500;
+  transition:
+    transform 110ms ease,
+    background-color 110ms ease,
+    border-color 110ms ease,
+    color 110ms ease;
+}
+
+.el-button:active {
+  transform: scale(0.96);
+}
+
+.el-button--primary {
+  --el-button-bg-color: #202929;
+  --el-button-border-color: #202929;
+  --el-button-hover-bg-color: #2c3737;
+  --el-button-hover-border-color: #2c3737;
+  --el-button-active-bg-color: #101616;
+  --el-button-text-color: #fcfcfa;
+}
+
+.el-input__wrapper,
+.el-textarea__inner,
+.el-select__wrapper {
+  background: #fcfcfa;
+  box-shadow: 0 0 0 1px var(--border) inset;
+  border-radius: 14px;
+}
+
+.el-input__wrapper.is-focus,
+.el-select__wrapper.is-focused {
+  box-shadow:
+    0 0 0 1px var(--color-focus) inset,
+    0 0 0 3px rgba(85, 123, 121, 0.2);
+}
+
+.el-slider__bar {
+  background-color: var(--color-focus);
+}
+
+.el-slider__button {
+  border-color: var(--color-focus);
+}
+
+.el-switch.is-checked .el-switch__core {
+  background-color: var(--color-focus);
+  border-color: var(--color-focus);
+}
+
+.el-table {
+  --el-table-bg-color: transparent;
+  --el-table-tr-bg-color: transparent;
+  --el-table-header-bg-color: rgba(32, 41, 41, 0.05);
+  --el-table-border-color: var(--border);
+  --el-table-row-hover-bg-color: rgba(85, 123, 121, 0.06);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.el-tabs__item.is-active {
+  color: var(--text);
+}
+
+.el-empty__description p {
+  color: var(--text-soft);
+}
+
+.el-alert {
+  border-radius: var(--radius-md);
+}
+
+.el-tag {
+  --el-tag-bg-color: rgba(239, 245, 242, 0.86);
+  --el-tag-border-color: rgba(32, 41, 41, 0.12);
+  --el-tag-text-color: #202929;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .el-button:active {
+    transform: none;
+  }
+}

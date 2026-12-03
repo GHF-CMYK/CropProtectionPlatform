@@ -1,0 +1,43 @@
+# Version control / IDE
+.git
+.gitignore
+.idea
+.vscode
+
+# Python virtualenvs and caches
+.venv
+backend/.venv
+backend/.venv-train
+**/__pycache__
+*.pyc
+.pytest_cache
+.mypy_cache
+
+# Node
+frontend/node_modules
+frontend/dist
+
+# Secrets (runtime values come from deploy/backend.env)
+**/.env
+**/.env.*
+!**/.env.example
+deploy/backend.env
+
+# Runtime data (mounted as volumes by compose)
+backend/*.db
+backend/*.db-*
+backend/models
+backend/annotation_datasets
+backend/training_runs
+backend/data
+backend/augmentation_algorithms
+backend/plant_auth.db.bak-*
+
+# Non-image content
+backups
+legacy
+logs
+docs
+tools
+frontend/e2e-*.png
+REWRITE_PROGRESS.md

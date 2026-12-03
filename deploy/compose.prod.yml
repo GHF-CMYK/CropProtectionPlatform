@@ -1,0 +1,24 @@
+services:
+  backend:
+    build:
+      context: ..
+      dockerfile: deploy/backend.Dockerfile
+    env_file:
+      - ./backend.env
+    ports:
+      - "7800:7800"
+    volumes:
+      - ../backend/models:/app/backend/models
+      - ../backend/annotation_datasets:/app/backend/annotation_datasets
+      - ../backend/training_runs:/app/backend/training_runs
+      - ../backend/data:/app/backend/data
+      - ../backend/augmentation_algorithms:/app/backend/augmentation_algorithms
+
+  frontend:
+    build:
+      context: ..
+      dockerfile: deploy/frontend.Dockerfile
+    depends_on:
+      - backend
+    ports:
+      - "5500:80"
