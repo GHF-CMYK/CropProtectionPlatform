@@ -1,0 +1,13 @@
+fastapi
+uvicorn[standard]
+onnxruntime
+onnx
+numpy
+pillow
+python-multipart
+pydantic
+python-dotenv
+SQLAlchemy>=2.0,<2.2
+alembic>=1.13
+PyMySQL>=1.1
+cryptography>=42
