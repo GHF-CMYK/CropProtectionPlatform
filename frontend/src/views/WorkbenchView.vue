@@ -72,4 +72,10 @@ async function handleLogout(): Promise<void> {
     grid-template-columns: 1fr;
   }
 }
+
+@media (max-width: 720px) {
+  .main-area {
+    padding: 10px 12px 24px;
+  }
+}
 </style>

@@ -15,6 +15,7 @@ import { useRecognition } from '@/composables/useRecognition'
 import { useMediaStream } from '@/composables/useMediaStream'
 import { useScreenRecorder } from '@/composables/useScreenRecorder'
 import { useRealtimeInference } from '@/composables/useRealtimeInference'
+import { prepareImageFile } from '@/utils/image'
 import type { SourceMode } from '@/types/recognition'
 
 const modelStore = useModelStore()
@@ -56,6 +57,8 @@ const { running: realtimeRunning, start: startRealtime, stop: stopRealtime } =
   useRealtimeInference()
 
 const canvasRef = ref<InstanceType<typeof RecognitionCanvas> | null>(null)
+const sourcePicker = ref<InstanceType<typeof InputSourcePicker> | null>(null)
+const stageColumn = ref<HTMLElement | null>(null)
 const sourceMode = ref<SourceMode>('upload')
 const fps = ref(2)
 const switching = ref(false)
@@ -107,14 +110,38 @@ async function handleModeChange(mode: SourceMode): Promise<void> {
   }
 }
 
-function handleFile(next: File): void {
+async function handleFile(next: File): Promise<void> {
   stopRealtime()
   stopStream()
   sourceMode.value = 'upload'
-  setFile(next)
+  setFile(await prepareImageFile(next))
+}
+
+function scrollToStage(): void {
+  if (window.matchMedia('(max-width: 720px)').matches) {
+    stageColumn.value?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  }
+}
+
+function handleStageClick(): void {
+  if (hasSource.value) {
+    return
+  }
+  if (window.matchMedia('(max-width: 720px)').matches) {
+    sourcePicker.value?.takePhoto()
+  } else {
+    sourcePicker.value?.chooseFile()
+  }
+}
+
+async function handlePhoto(next: File): Promise<void> {
+  await handleFile(next)
+  scrollToStage()
+  await handleRecognize()
 }
 
 async function handleRecognize(): Promise<void> {
+  scrollToStage()
   if (sourceMode.value === 'upload') {
     if (!file.value) {
       ElMessage.warning('请先选择图片。')
@@ -248,10 +275,12 @@ onBeforeUnmount(() => {
           </div>
           <div class="panel-body">
             <InputSourcePicker
+              ref="sourcePicker"
               :mode="sourceMode"
               :file-name="file?.name ?? null"
               @update:mode="handleModeChange"
               @file="handleFile"
+              @photo="handlePhoto"
             />
             <div class="panel-divider"></div>
             <RecognitionControls
@@ -319,9 +348,13 @@ onBeforeUnmount(() => {
         </el-card>
       </div>
 
-      <div v-loading="switching" class="stage-column">
+      <div ref="stageColumn" v-loading="switching" class="stage-column">
         <el-card shadow="never" class="panel-card workspace-panel">
-          <div class="workspace-stage">
+          <div
+            class="workspace-stage"
+            :class="{ 'is-empty': !hasSource }"
+            @click="handleStageClick"
+          >
             <RecognitionCanvas
               ref="canvasRef"
               fill
@@ -330,7 +363,7 @@ onBeforeUnmount(() => {
               :detections="result?.detections ?? []"
               :heatmap="heatmap"
             />
-            <div class="stage-head">
+            <div class="stage-head" @click.stop>
               <strong>识别画面</strong>
               <span>推理 {{ result?.prediction_ms ?? '—' }} ms · 建议 {{ result?.advice_ms ?? '—' }} ms</span>
             </div>
@@ -524,6 +557,19 @@ onBeforeUnmount(() => {
   overflow: hidden;
 }
 
+.workspace-stage.is-empty {
+  cursor: pointer;
+}
+
+.workspace-stage.is-empty:hover :deep(.empty-icon) {
+  border-color: rgba(255, 255, 255, 0.42);
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.workspace-stage :deep(.empty-icon) {
+  transition: background 150ms ease, border-color 150ms ease;
+}
+
 .workspace-stage :deep(.stage),
 .workspace-stage :deep(.stage.empty) {
   min-height: 0;
@@ -631,6 +677,48 @@ onBeforeUnmount(() => {
     overflow: visible;
     border-left: 0;
     border-top: 1px solid rgba(32, 41, 41, 0.08);
+  }
+}
+
+@media (max-width: 720px) {
+  .page {
+    gap: 6px;
+    height: auto;
+    overflow: visible;
+  }
+
+  .page :deep(.page-subtitle) {
+    display: none;
+  }
+
+  .recognize-grid {
+    gap: 12px;
+  }
+
+  .panel-card :deep(.el-card__body) {
+    padding: 12px;
+  }
+
+  .plant-card {
+    display: none;
+  }
+
+  .workspace-panel :deep(.el-card__body) {
+    grid-template-rows: clamp(260px, 52vh, 380px) auto;
+  }
+
+  .results-pane {
+    padding: 10px;
+  }
+
+  .stage-head {
+    top: 8px;
+    right: 8px;
+    padding: 5px 9px;
+  }
+
+  .stage-head span {
+    display: none;
   }
 }
 </style>

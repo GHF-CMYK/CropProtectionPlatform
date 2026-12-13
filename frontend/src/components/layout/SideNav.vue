@@ -178,4 +178,82 @@ defineEmits<{
     margin: 16px 0;
   }
 }
+
+@media (max-width: 720px) {
+  .sidebar {
+    padding: 12px 14px 10px;
+  }
+
+  .brand-block {
+    padding-bottom: 10px;
+  }
+
+  .brand-kicker {
+    display: none;
+  }
+
+  .brand-block h1 {
+    margin: 0;
+    font-size: 20px;
+  }
+
+  .nav-list {
+    display: flex;
+    gap: 6px;
+    margin: 10px 0;
+    padding-bottom: 2px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .nav-list::-webkit-scrollbar {
+    display: none;
+  }
+
+  .nav-item {
+    flex: 0 0 auto;
+    padding: 8px 14px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.5);
+  }
+
+  .nav-item.router-link-active::before {
+    display: none;
+  }
+
+  .nav-title {
+    font-size: 14px;
+  }
+
+  .nav-item small {
+    display: none;
+  }
+
+  .sidebar-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding-top: 8px;
+  }
+
+  .sidebar-footer :deep(.user-card) {
+    padding: 0;
+  }
+
+  .sidebar-footer :deep(.user-card p) {
+    margin: 0;
+    font-size: 14px;
+  }
+
+  .sidebar-footer :deep(.user-card span) {
+    display: none;
+  }
+
+  .sidebar-footer :deep(.logout-btn) {
+    width: auto;
+    min-height: 36px;
+    padding: 6px 14px;
+  }
+}
 </style>

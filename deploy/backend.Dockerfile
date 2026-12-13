@@ -15,9 +15,14 @@ RUN apt-get update \
         libxrender1 \
     && rm -rf /var/lib/apt/lists/*
 
-COPY backend/requirements.txt /tmp/requirements.txt
+# 默认只装 Web/推理依赖；需要训练时用 --build-arg INSTALL_TRAINING=1
+ARG INSTALL_TRAINING=0
+COPY backend/requirements-base.txt backend/requirements-train.txt /tmp/
 RUN pip install --upgrade pip \
-    && pip install -r /tmp/requirements.txt
+    && pip install -r /tmp/requirements-base.txt \
+    && if [ "$INSTALL_TRAINING" = "1" ]; then \
+         pip install -r /tmp/requirements-train.txt; \
+       fi
 
 COPY backend /app/backend
 

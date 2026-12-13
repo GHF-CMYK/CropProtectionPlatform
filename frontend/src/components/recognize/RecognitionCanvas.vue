@@ -179,7 +179,7 @@ onBeforeUnmount(stopLoop)
     <canvas v-show="hasSource" ref="canvasRef" class="canvas"></canvas>
     <div v-if="!hasSource" class="empty-state">
       <span class="empty-icon"><el-icon><PictureFilled /></el-icon></span>
-      <p>上传图片，或启动摄像头 / 屏幕共享</p>
+      <p>点击上传图片，或启动摄像头 / 屏幕共享</p>
       <span>画面就绪后即可开始识别</span>
     </div>
   </div>

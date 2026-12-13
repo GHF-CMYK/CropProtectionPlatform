@@ -3,21 +3,38 @@ services:
     build:
       context: ..
       dockerfile: deploy/backend.Dockerfile
+      args:
+        INSTALL_TRAINING: ${INSTALL_TRAINING:-0}
+    restart: unless-stopped
     env_file:
       - ./backend.env
-    ports:
-      - "7800:7800"
+    environment:
+      # 复用虚拟机宿主机上的 MySQL（Docker 桥接网络可访问该地址）。
+      MYSQL_HOST: 192.168.100.128
+      MYSQL_PORT: "3306"
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-plant}
+      MYSQL_USER: ${MYSQL_USER:-plant}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:?set MYSQL_PASSWORD in deploy/.env}
+      LOGS_DIR: /app/logs
+    command: >
+      sh -c "python -m alembic -c backend/alembic.ini upgrade head &&
+             exec uvicorn backend.asgi:app --host 0.0.0.0 --port 7800"
+    # 后端只在内网被 nginx 访问；如需直连调试，再取消下面注释。
+    # ports:
+    #   - "7800:7800"
     volumes:
       - ../backend/models:/app/backend/models
       - ../backend/annotation_datasets:/app/backend/annotation_datasets
       - ../backend/training_runs:/app/backend/training_runs
       - ../backend/data:/app/backend/data
       - ../backend/augmentation_algorithms:/app/backend/augmentation_algorithms
+      - ../logs:/app/logs
 
   frontend:
     build:
       context: ..
       dockerfile: deploy/frontend.Dockerfile
+    restart: unless-stopped
     depends_on:
       - backend
     ports:

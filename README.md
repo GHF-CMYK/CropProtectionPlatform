@@ -83,11 +83,15 @@ cd backend
 Copy-Item .env.example .env
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -U pip
-.\.venv\Scripts\python.exe -m pip install fastapi "uvicorn[standard]" onnxruntime onnx numpy pillow python-multipart pydantic python-dotenv SQLAlchemy alembic PyMySQL cryptography
+.\.venv\Scripts\python.exe -m pip install -r requirements-base.txt
 .\.venv\Scripts\python.exe -m alembic -c alembic.ini upgrade head
 cd ..
 backend\.venv\Scripts\python.exe -m uvicorn backend.asgi:app --host 127.0.0.1 --port 7800
 ```
+
+依赖文件说明：`requirements-base.txt` 是 Web/推理运行所需；`requirements-train.txt`
+在其基础上增加 `torch/torchvision/ultralytics`；`requirements.txt` 等同完整训练环境。
+Docker 默认只安装基础依赖，需要训练时用 `--build-arg INSTALL_TRAINING=1`。
 
 Python 3.12+ 均可（当前验证环境为 3.14）。首次启动需要已有数据库结构；
 迁移旧库使用 `python -m backend.app.cli migrate-legacy --replace`。

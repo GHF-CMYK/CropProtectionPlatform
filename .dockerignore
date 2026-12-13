@@ -1,43 +1,57 @@
-# Version control / IDE
+# ============================================================
+# Docker build context exclusions
+# ============================================================
+
+# Version control / IDE / OS
 .git
 .gitignore
+.gitattributes
 .idea
 .vscode
+.DS_Store
+Thumbs.db
+*.swp
 
 # Python virtualenvs and caches
 .venv
 backend/.venv
 backend/.venv-train
 **/__pycache__
-*.pyc
+**/*.pyc
+**/*.pyo
 .pytest_cache
 .mypy_cache
+.ruff_cache
 
-# Node
+# Node dependencies, build output and E2E artifacts
 frontend/node_modules
-frontend/dist
+frontend/scripts
+frontend/e2e-*.png
+npm-debug.log*
+yarn-error.log*
 
-# Secrets (runtime values come from deploy/backend.env)
+# Secrets: never copy into images; compose reads them from the host
 **/.env
 **/.env.*
-!**/.env.example
 deploy/backend.env
 
-# Runtime data (mounted as volumes by compose)
+# Runtime data (mounted as volumes by compose, not baked into images)
 backend/*.db
 backend/*.db-*
+backend/*.db.bak-*
 backend/models
 backend/annotation_datasets
 backend/training_runs
 backend/data
 backend/augmentation_algorithms
-backend/plant_auth.db.bak-*
 
-# Non-image content
+# Tests, docs and local archives
+backend/tests
+docs
+tools
 backups
 legacy
 logs
-docs
-tools
-frontend/e2e-*.png
 REWRITE_PROGRESS.md
+*.tar.gz
+*.zip
